@@ -13,3 +13,8 @@
 ## 2026-11-27
 - Wrote transform_weather.py (JSON to pandas table, 336 rows)
 - Set up VS Code with venv
+
+## 2026-12-08
+- Started Postgres in Docker, checked it with docker ps and pg_isready
+- Moved credentials to .env, added .env.example as a template
+- Opened and merged PR #4 (Postgres via Docker Compose)
