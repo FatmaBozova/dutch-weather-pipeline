@@ -18,3 +18,10 @@
 - Started Postgres in Docker, checked it with docker ps and pg_isready
 - Moved credentials to .env, added .env.example as a template
 - Opened and merged PR #4 (Postgres via Docker Compose)
+
+## 2026-12-10
+- Installed psycopg2-binary, sqlalchemy, python-dotenv
+- Added station_id and loaded_at columns to the table
+- Debugged "password authentication failed": a local Windows Postgres was also on port 5432, found it with netstat and tasklist, moved Docker to 5433
+- Wrote load_to_postgres.py: 336 rows in weather_hourly, checked with psql
+- Merged PR #5, Stage 1 done
