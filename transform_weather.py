@@ -23,6 +23,8 @@ def to_dataframe(data):
         }
     )
     df["observed_at"] = pd.to_datetime(df["observed_at"])
+    df["station_id"] = "amsterdam"
+    df["loaded_at"] = pd.Timestamp.now(tz="UTC")
     return df
 
 
