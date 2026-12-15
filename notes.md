@@ -25,3 +25,9 @@
 - Debugged "password authentication failed": a local Windows Postgres was also on port 5432, found it with netstat and tasklist, moved Docker to 5433
 - Wrote load_to_postgres.py: 336 rows in weather_hourly, checked with psql
 - Merged PR #5, Stage 1 done
+
+## 2026-12-15
+- Ran first SQL queries on real data in psql: daily avg/min/max (GROUP BY), hourly change (LAG + CTE)
+- Learned: an alias can't be used in the same SELECT, but GROUP BY / ORDER BY can use it
+- Found two data issues: forecast days in the table (dedup needed later), float noise in double precision
+- Added sql/exploration.sql, merged PR #6
