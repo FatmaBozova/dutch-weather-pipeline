@@ -12,7 +12,8 @@ GROUP BY date
 ORDER BY date;
 
 -- Q2: Hourly temperature change (LAG)
--- TODO: first row is NULL, values have float noise (-0.7999...)
+-- First hour has no previous hour: change is set to 0 (COALESCE)
+-- ROUND to 1 decimal removes float noise from double precision
 WITH temp_chng AS (
     SELECT
         observed_at,
@@ -24,7 +25,7 @@ SELECT
     observed_at,
     temperature_c,
     prev_temp,
-    temperature_c - prev_temp AS temp_change
+    COALESCE(ROUND((temperature_c - prev_temp)::numeric,1),0) AS temp_change
 FROM temp_chng
 ORDER BY observed_at
 LIMIT 5;
