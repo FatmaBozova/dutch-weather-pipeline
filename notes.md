@@ -31,3 +31,9 @@
 - Learned: an alias can't be used in the same SELECT, but GROUP BY / ORDER BY can use it
 - Found two data issues: forecast days in the table (dedup needed later), float noise in double precision
 - Added sql/exploration.sql, merged PR #6
+
+## 2026-12-17
+- Fixed LAG query: COALESCE for the first-hour NULL, ROUND(::numeric, 1) for float noise
+- Learned: NULL in any calculation gives NULL; choosing 0 vs NULL is a data decision, document it in a comment
+- Learned: $ = Git Bash commands, weather=# = SQL inside psql
+- Merged PR #7
