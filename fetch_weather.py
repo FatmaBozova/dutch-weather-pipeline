@@ -10,7 +10,7 @@ PARAMS = {
     "longitude": 4.90,
     "hourly": "temperature_2m,precipitation,wind_speed_10m",
     "past_days": 7,
-    "timezone": "Europe/Amsterdam",
+    "timezone": "UTC",
 }
 
 
