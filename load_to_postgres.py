@@ -5,7 +5,7 @@ from sqlalchemy import create_engine, text
 
 from transform_weather import load_latest_raw, to_dataframe
 
-TABLE_NAME = "weather_hourly"
+TABLE_NAME = "raw_weather_hourly"
 
 
 def get_engine():
@@ -20,7 +20,7 @@ def get_engine():
 
 
 def load_dataframe(df, engine):
-    df.to_sql(TABLE_NAME, engine, if_exists="replace", index=False)
+    df.to_sql(TABLE_NAME, engine, if_exists="append", index=False)
 
 
 def count_rows(engine):
