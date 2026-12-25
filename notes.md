@@ -37,3 +37,10 @@
 - Learned: NULL in any calculation gives NULL; choosing 0 vs NULL is a data decision, document it in a comment
 - Learned: $ = Git Bash commands, weather=# = SQL inside psql
 - Merged PR #7
+
+## 2026-12-25
+- Switched observed_at to UTC: local time repeats an hour in October and would break dedup (PR #9)
+- Created raw_weather_hourly with my own CREATE TABLE: numeric types, NOT NULL, primary key incl. loaded_at
+- Load now appends: 2 loads = 672 rows
+- Wrote the dedup query myself (ROW_NUMBER + PARTITION BY + rn = 1), 336 rows
+- Work in progress on feature/raw-table, view comes next
