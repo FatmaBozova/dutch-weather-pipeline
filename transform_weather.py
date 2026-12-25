@@ -22,7 +22,7 @@ def to_dataframe(data):
             "wind_speed_10m": "wind_speed_kmh",
         }
     )
-    df["observed_at"] = pd.to_datetime(df["observed_at"])
+    df["observed_at"] = pd.to_datetime(df["observed_at"], utc=True)
     df["station_id"] = "amsterdam"
     df["loaded_at"] = pd.Timestamp.now(tz="UTC")
     return df
